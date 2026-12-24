@@ -20,6 +20,11 @@ export class DatabendBigInt53 extends DatabendColumn {
   getSQLType(): string {
     return 'bigint';
   }
+
+  // databend-driver >= 0.35.0 returns BIGINT as a JS bigint; this column is typed as number.
+  mapFromDriverValue(value: unknown): number {
+    return typeof value === 'number' ? value : Number(value);
+  }
 }
 
 export class DatabendBigInt64Builder extends DatabendColumnBuilder {

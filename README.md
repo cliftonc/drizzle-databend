@@ -15,6 +15,14 @@ Against older servers the driver transparently falls back to client-side interpo
 using its own SQL-standard escaping. Either way the driver owns escaping; this adapter no
 longer pre-escapes values. `databend-driver >= 0.34.0` is required.
 
+### BIGINT values
+
+Since `databend-driver` 0.35.0, the driver returns `BIGINT` values as JS `bigint`.
+`bigint()` columns keep returning `number`, so values beyond
+`Number.MAX_SAFE_INTEGER` are rounded. Raw `sql` expressions that return `BIGINT`,
+such as ``sql`sum(${table.intColumn})` ``, yield a `bigint`; add `.mapWith(Number)`
+if you need a `number`.
+
 ## Install
 
 ```sh
